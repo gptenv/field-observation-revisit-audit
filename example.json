@@ -1,0 +1,51 @@
+{
+  "request": {
+    "stations": [
+      "E",
+      "W"
+    ],
+    "rounds": [
+      {
+        "id": "spring",
+        "first_day": 5,
+        "last_day": 8,
+        "min_effort_minutes": 20
+      }
+    ],
+    "observations": [
+      {
+        "id": "1",
+        "station": "E",
+        "round": "spring",
+        "day": 6,
+        "effort_minutes": 21
+      },
+      {
+        "id": "2",
+        "station": "W",
+        "round": "spring",
+        "day": 6,
+        "effort_minutes": 5
+      }
+    ]
+  },
+  "result": {
+    "rounds": [
+      {
+        "id": "spring",
+        "completed_stations": [
+          "E"
+        ],
+        "missing_stations": [
+          "W"
+        ]
+      }
+    ],
+    "issues": [
+      {
+        "id": "2",
+        "reason": "insufficient_effort"
+      }
+    ]
+  }
+}

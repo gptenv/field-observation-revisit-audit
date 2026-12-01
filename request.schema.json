@@ -1,0 +1,101 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "stations": {
+      "minItems": 1,
+      "maxItems": 120,
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 60
+      }
+    },
+    "rounds": {
+      "minItems": 1,
+      "maxItems": 30,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 60
+          },
+          "first_day": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 100000
+          },
+          "last_day": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 100000
+          },
+          "min_effort_minutes": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 1440
+          }
+        },
+        "required": [
+          "id",
+          "first_day",
+          "last_day",
+          "min_effort_minutes"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "observations": {
+      "maxItems": 400,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 60
+          },
+          "station": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 60
+          },
+          "round": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 60
+          },
+          "day": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 100000
+          },
+          "effort_minutes": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 1440
+          }
+        },
+        "required": [
+          "id",
+          "station",
+          "round",
+          "day",
+          "effort_minutes"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "stations",
+    "rounds",
+    "observations"
+  ],
+  "additionalProperties": false
+}
